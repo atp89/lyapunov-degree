@@ -1,45 +1,46 @@
 version: "v0.4"
 project:
-  name: "Rational logarithmic derivatives with two polynomial factors"
+  name: "Minimum polynomial Lyapunov degree for a rotating cubic"
   description: >-
-    Over a field of characteristic zero, suppose each of two polynomials A and B
-    has a simple root in the field where the other polynomial does not vanish.
-    For coprime natural weights i and j and natural numbers T and n, the identity
-    T R'/R = n (i A'/A + j B'/B) admits a nonzero rational solution exactly
-    when T divides n. We state this after clearing denominators with R = P/Q.
-    A companion identity over any field computes the scaled difference of
-    root multiplicities at a linear factor. The application to minimal degree
-    of Lyapunov functions is informal.
+    Consider the planar cubic with radial velocity r^3(-A+b cos(2 theta))
+    and angular velocity r^2. For 1 <= b <= B let m = 1-b^(-2/3),
+    w = m^(3/2), and d = (A-bw)/b. For 0 < d <= 1 we prove that the least
+    total degree D of a real polynomial that vanishes at the origin, is
+    positive elsewhere and has strictly negative derivative off the origin
+    is attained. The quantity d^10 D^8 is bounded above and below by
+    positive multiples of d^2+m^3, uniformly with constants depending only
+    on B. The comparison includes polynomials of mixed degree.
   authors: ["Amos Poznanski"]
   responsible_maintainers: ["Amos Poznanski"]
   license: Apache-2.0
 classification:
-  arxiv: [math.AC, math.DS]
-  msc2020: [12E05, 34C05]
+  arxiv: [math.DS, math.OC]
+  msc2020: [34D20, 34C05]
 sources:
-  - title: "Residues of logarithmic derivatives and orders of zeros and poles"
-    type: folklore
-    relationship: independently-proves
+  - title: "Uniform two-sided minimum-degree estimates for the rotating cubic"
+    type: original-proof
+    relationship: other
+    authors: ["Amos Poznanski"]
     note: >-
-      The first statement is a polynomial form of the standard order formula.
-      The two-factor criterion is a direct arithmetic application proved here.
-      No claim of historical priority is made.
-  - title: "Polynomial and rational first integrals for planar quasi-homogeneous polynomial differential systems"
-    authors: ["Jaume Giné", "Maite Grau", "Jaume Llibre"]
+      First presentation by this project of the complete formal proof of the
+      two-sided estimate. The family and the certificate threshold have prior
+      sources. Historical priority for the rate has not been independently assessed.
+  - title: "A globally asymptotically stable planar homogeneous polynomial vector field with no polynomial Lyapunov function"
+    authors: ["J. Liu", "M. Fitzsimmons"]
     type: paper
-    location: "https://doi.org/10.3934/dcds.2013.33.4531"
     relationship: background
-  - title: "On Algebraic Proofs of Stability for Homogeneous Vector Fields"
-    authors: ["Amir Ali Ahmadi", "Bachir El Khadir"]
+    location: "https://arxiv.org/abs/2607.16171"
+  - title: "A sharp polynomial Lyapunov threshold for a stable cubic family"
+    authors: ["Lluis Eriksson"]
     type: paper
-    location: "https://arxiv.org/abs/1803.01877"
     relationship: background
+    location: "https://airr.science/papers/ARR-2026-7W8BK4FK779W5ADJ/versions/v2/"
+    note: "The prior threshold is the reference point for the degree comparison."
 related_formalizations: []
 status:
   scope: >-
-    Polynomial residue identity and an exact two-factor divisibility criterion.
-    The ODE reduction, uniform growth estimate and certificate degree formula
-    in NOTE.md are outside the formal scope.
+    Minimum total degree, attainment and a uniform two-sided comparison for
+    the specified planar cubic in the positive excess damping interval.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -48,29 +49,27 @@ automation:
     - method: agent
       models: ["OpenAI GPT-6"]
       framework: "OpenAI Codex"
-      tool_setup: "Lean 4, Mathlib, symbolic algebra and literature searches."
-      prompting_notes: "The author chose the Lyapunov question and directed a qualitative-first evolutionary investigation and proof audit."
+      tool_setup: "Lean 4.36.0, Mathlib, leanchecker, symbolic and numerical experiments."
+      prompting_notes: >-
+        Amos Poznanski selected the research goal, directed the investigation,
+        and requested formal verification of the full minimum-degree theorem.
   notes: >-
-    AI assistance was substantial. OpenAI assistants developed the mathematical
-    arguments, implemented experiments and wrote the Lean code and explanatory
-    text. Earlier Nested Evo-QFON experiments evaluated proposed degree rules.
-    The formal proofs do not rely on the experimental labels or search.
+    AI assistance was substantial. OpenAI assistants developed mathematical
+    arguments, implemented experiments, wrote the Lean proof and prepared the
+    exposition. Earlier Nested Evo-QFON experiments motivated the investigation.
+    No data or learned predictions are hypotheses of the theorem.
 fidelity:
   divergences: >-
-    The standard order formula is expressed as a polynomial identity, without
-    complex analysis. The second statement is a consequence for two factors.
-    Neither theorem formally certifies stability of a vector field.
+    The theorem uses a Cartesian vector field and algebraic equations for
+    m and w. It states the eighth-power inequality, with no exact leading
+    constant or assertion for nonpositive excess damping.
 review:
   status: self-assessed
-  notes: "Local Lean elaboration, axiom checks and AI-assisted proof audit. No independent specialist assessment."
+  notes: "Local Lean compilation, kernel replay and axiom checks. No independent specialist review."
 alignment:
-  namespace: LyapunovDegree
+  namespace: Cubic
   statements:
-    - source: "README, Residue identity"
-      lean: LyapunovDegree.residue
-      module: Solution
-      status: proved
-    - source: "README, Two-factor criterion"
-      lean: LyapunovDegree.two_factor
-      module: Solution
+    - source: "README, The system and the precise claim"
+      lean: Cubic.minimum_polynomial_degree
+      module: Law
       status: proved

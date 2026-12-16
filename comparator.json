@@ -1,6 +1,6 @@
 {
   "challenge_module": "Challenge",
-  "solution_module": "Solution",
-  "theorem_names": ["LyapunovDegree.residue", "LyapunovDegree.two_factor"],
+  "solution_module": "Law",
+  "theorem_names": ["Cubic.minimum_polynomial_degree"],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
 }

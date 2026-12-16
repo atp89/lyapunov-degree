@@ -1,6 +1,6 @@
-name = "lyapunovdegree"
-version = "0.1.0"
-defaultTargets = ["Challenge", "Solution"]
+name = "cubicquantitative"
+version = "0.2.0"
+defaultTargets = ["Solution", "Window", "Ramp", "Scale", "Powers", "Minimum", "Pivot", "Forms", "Sign", "Separation", "Waves", "Bands", "Trace", "Moment", "Dual", "Factor", "Orth", "Step", "Parts", "StringLaw", "Pivots", "Bridge", "Cartesian", "Physical", "Law", "Challenge"]
 
 [[require]]
 name = "mathlib"
@@ -8,7 +8,79 @@ scope = "leanprover-community"
 rev = "v4.36.0"
 
 [[lean_lib]]
-name = "Challenge"
+name = "Solution"
 
 [[lean_lib]]
-name = "Solution"
+name = "Window"
+
+[[lean_lib]]
+name = "Ramp"
+
+[[lean_lib]]
+name = "Scale"
+
+[[lean_lib]]
+name = "Powers"
+
+[[lean_lib]]
+name = "Minimum"
+
+[[lean_lib]]
+name = "Pivot"
+
+[[lean_lib]]
+name = "Forms"
+
+[[lean_lib]]
+name = "Sign"
+
+[[lean_lib]]
+name = "Separation"
+
+[[lean_lib]]
+name = "Waves"
+
+[[lean_lib]]
+name = "Bands"
+
+[[lean_lib]]
+name = "Trace"
+
+[[lean_lib]]
+name = "Moment"
+
+[[lean_lib]]
+name = "Dual"
+
+[[lean_lib]]
+name = "Factor"
+
+[[lean_lib]]
+name = "Orth"
+
+[[lean_lib]]
+name = "Step"
+
+[[lean_lib]]
+name = "Parts"
+
+[[lean_lib]]
+name = "StringLaw"
+
+[[lean_lib]]
+name = "Pivots"
+
+[[lean_lib]]
+name = "Bridge"
+
+[[lean_lib]]
+name = "Cartesian"
+
+[[lean_lib]]
+name = "Physical"
+
+[[lean_lib]]
+name = "Law"
+
+[[lean_lib]]
+name = "Challenge"
