@@ -1,65 +1,103 @@
 module
 
-public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Algebra.Order.Floor.Ring
+public import Mathlib.Analysis.Complex.CauchyIntegral
 
 /-!
-# Minimum polynomial Lyapunov degree for a rotating cubic
+# Minimum polynomial Lyapunov degree for colliding angular profiles
 
-For an anisotropy parameter b in [1,B], the critical damping in this
-comparison is b*w. The parameter d is the excess damping divided by b.
-The constants are uniform even as b tends to one. The conclusion
-includes both existence at the stated degree and minimality among
-all real polynomials satisfying the strict inequalities.
+The first theorem bounds the least degree uniformly over a fixed analytic
+class of rotating fields. Sites may coincide and lifts may vary independently.
+The second gives a concrete quintic family. The constants precede the choice
+of positions, lifts and damping. All strict real polynomial certificates
+are eligible, including sums of terms of different degrees.
 -/
-namespace Cubic
-open Finset
+
+open Real Finset
 noncomputable section
+namespace CollisionDegree
 
-/-- Cartesian field with radial damping A and anisotropy b. -/
-@[expose] public def fx (A b x y : ℝ) :=
-  (b*(x^2-y^2)-A*(x^2+y^2))*x - (x^2+y^2)*y
-/-- Second component of the same cubic vector field. -/
-@[expose] public def fy (A b x y : ℝ) :=
-  (b*(x^2-y^2)-A*(x^2+y^2))*y + (x^2+y^2)*x
+/-- Shortest arc length. Translate the difference into [-π,π). -/
+@[expose] public def arc (x y : ℝ) : ℝ :=
+  let n : ℤ := Classical.choose
+    (existsUnique_add_zsmul_mem_Ico (mul_pos (zero_lt_two : (0:ℝ) < 2) pi_pos) (x-y) (-π)).exists
+  |x-y+(n:ℝ)*(2*π)|
 
-/-- A sequence of functions of the two Cartesian coordinates. -/
-public abbrev Slices := ℕ → ℝ → ℝ → ℝ
-/-- Sum of the homogeneous components from degree zero through k. -/
-@[expose] public def value (k : ℕ) (u : Slices) (x y : ℝ) :=
-  ∑ j ∈ range (k+1), u j x y
+/-- Degree j homogeneous component with coefficient c i on the term with x exponent i. -/
+@[expose] public def layer (c : ℕ → ℝ) (j : ℕ) (x y : ℝ) :=
+  ∑ i ∈ range (j+1), c i*x^i*y^(j-i)
+/-- Sum of all homogeneous components through total degree d. -/
+@[expose] public def evalAt (c : ℕ → ℕ → ℝ) (d : ℕ) (x y : ℝ) :=
+  ∑ j ∈ range (d+1), layer (c j) j x y
 
-/-- The nonnegative branch of the two algebraic parameters. -/
-@[expose] public def Params (b m w : ℝ) :=
-  m ∈ Set.Icc (0:ℝ) 1 ∧ b^2*(1-m)^3 = 1 ∧ 0 ≤ w ∧ w^2=m^3
+/-- A nonzero top layer, global positivity and a strictly negative directional derivative. -/
+@[expose] public def strict (F H : ℝ → ℝ → ℝ) (d : ℕ) : Prop :=
+  0 < d ∧ ∃ c : ℕ → ℕ → ℝ, evalAt c d 0 0 = 0 ∧
+  (∃ x y, layer (c d) d x y ≠ 0) ∧
+  ∀ x y, (x ≠ 0 ∨ y ≠ 0) → 0 < evalAt c d x y ∧
+    ∃ a : ℝ, a < 0 ∧ HasDerivAt (fun t => evalAt c d (x+t*F x y) (y+t*H x y)) a 0
 
-/-- Finite sums of ordinary degree-k monomials with real coefficients. -/
-public inductive Binary : ℕ → (ℝ → ℝ → ℝ) → Prop where
-  | zero (k : ℕ) : Binary k (fun _ _ => 0)
-  | term (c : ℝ) (i j : ℕ) : Binary (i+j) (fun x y => c*x^i*y^j)
-  | add {k : ℕ} {u w : ℝ → ℝ → ℝ} :
-      Binary k u → Binary k w → Binary k (fun x y => u x y+w x y)
+/-- Positive rotation and prescribed radial change per unit angle off zero. -/
+@[expose] public def kin (F H : ℝ → ℝ → ℝ) (G : ℝ → ℝ) :=
+  ∀ t r : ℝ, 0 < r →
+    let x := r*cos t
+    let y := r*sin t
+    0 < x*H x y-y*F x y ∧ x*F x y+y*H x y=G t*(x*H x y-y*F x y)
 
-/-- An exact degree, with no derivative data required from the polynomial.
-The last inequality is the ordinary directional derivative at (x,y). -/
-@[expose] public def Certificate (k : ℕ) (A b : ℝ) : Prop :=
-  0 < k ∧ ∃ u : Slices,
-  (∀ j ≤ k, Binary j (u j)) ∧ value k u 0 0 = 0 ∧
-  (∃ x y, u k x y ≠ 0) ∧
-  ∀ x y, 0 < x^2+y^2 → 0 < value k u x y ∧
-    deriv (fun t => value k u (x+t*fx A b x y) (y+t*fy A b x y)) 0 < 0
+/-- Boundary value of the logarithmic-coordinate derivative of the generator. -/
+@[expose] public def entry (Y : ℂ → ℂ) (t : ℝ) :=
+  let z := Complex.exp ((t:ℂ)*Complex.I)
+  z*deriv Y z
 
-/-- Uniform two-sided law for the least total degree of a strict polynomial
-Lyapunov function for this rotating cubic. -/
-public theorem minimum_polynomial_degree (B : ℝ) (hB : 1 ≤ B) :
-    ∃ lo hi : ℝ, 0 < lo ∧ 0 < hi ∧
-      ∀ b : ℝ, 1 ≤ b → b ≤ B →
-      ∃ m w : ℝ, Params b m w ∧
-      ∀ A : ℝ, let d := (A-b*w)/b
-               0 < d → d ≤ 1 →
-                ∃ D : ℕ, Certificate D A b ∧ (∀ j, Certificate j A b → D ≤ j) ∧
-                  lo*(d^2+m^3) ≤ d^10*(D:ℝ)^8 ∧
-                  d^10*(D:ℝ)^8 ≤ hi*(d^2+m^3) := by
+/-- Local collision scale, including the factor for the site itself. -/
+@[expose] public def massAt {m : ℕ} (a b : Fin m → ℝ) (i : Fin m) :=
+  b i * ∏ j, (b i + arc (a i) (a j) + b j)^2
+
+/-- The uniform two-sided degree law, with the continuous limit at zero mass. -/
+public theorem minimum_degree (m : ℕ) (hm : 0 < m) (p M w : ℝ) (pp : 0 < p) (pm : 0 < M) (pw : 0 < w) :
+    ∃ τ B : ℝ, 0 < τ ∧ 1 ≤ B ∧
+    ∀ (a b : Fin m → ℝ) (A : ℝ → ℝ) (Y Z : ℂ → ℂ),
+    (∀ i, 0 ≤ b i ∧ b i ≤ 1) → (∀ t, p ≤ A t ∧ A t ≤ M) →
+    (∀ x y, (1+π)*|A y-A x| ≤ M*arc x y) →
+    AnalyticOnNhd ℂ Y (Metric.closedBall 0 (exp w)) →
+    (∀ t : ℝ, Z t = (A t : ℂ)) →
+    (∀ z : ℂ, |z.im| ≤ w → ‖Z z‖ ≤ M) →
+    (∀ z : ℂ, |z.im| < w → DifferentiableAt ℂ Z z) →
+    (∀ t, 1 + (entry Y t).re =
+      A t * ∏ i, (b i^2+2*(1-b i)*(1-cos (t-a i)))) →
+    ∀ ρ, IsLeast (Set.range (massAt a b)) ρ → ρ ≤ τ →
+    ∀ d : ℝ, 0 < d → d ≤ 1 → ∀ F H, kin F H (fun t => -(entry Y (2*t)).im-d) →
+    ∃ k : ℕ, IsLeast {j | strict F H j} k ∧
+      let S := if ρ = 0 then 1/d else log (1+ρ/d)/ρ
+      S ≤ B*k ∧ (k:ℝ) ≤ (4*B+4)*S := by
   sorry
 
-end
-end Cubic
+/-- Explicit two-site family with angles a and -a and common lift b. -/
+@[expose] public def radial (a b d x y : ℝ) :=
+  let N := 1+(1-b)^4+4*(1-b)^2*cos a^2
+  let L := -4*(1+(1-b)^2)*(1-b)*cos a/N
+  let C := (1-b)^2/N
+  (-L)*(2*x*y)*(x^2+y^2)-2*C*(4*x*y*(x^2-y^2))-d*(x^2+y^2)^2
+
+/-- First Cartesian component of the two-site quintic vector field. -/
+@[expose] public def fx (a b d x y : ℝ) := radial a b d x y*x-(x^2+y^2)^2*y
+/-- Second Cartesian component of the two-site quintic vector field. -/
+@[expose] public def fy (a b d x y : ℝ) := radial a b d x y*y+(x^2+y^2)^2*x
+
+/-- Collision mass of the equal-lift pair at a and its negative. -/
+@[expose] public def pairMass (a b : ℝ) := 4*b^3*(2*b+arc a (-a))^2
+
+/-- The mass equals 16 b^5 at a = 0 and vanishes at zero lift. -/
+public theorem quintic_degree :
+    ∃ τ B : ℝ, 0 < τ ∧ 1 ≤ B ∧
+    ∀ a b : ℝ, 0 ≤ b → b ≤ 1 → pairMass a b ≤ τ →
+    ∀ d : ℝ, 0 < d → d ≤ 1 →
+    ∃ k : ℕ, IsLeast {j | strict (fx a b d) (fy a b d) j} k ∧
+      let ρ := pairMass a b
+      let S := if ρ = 0 then 1/d else log (1+ρ/d)/ρ
+      S ≤ B*k ∧ (k:ℝ) ≤ (4*B+4)*S := by
+  sorry
+
+end CollisionDegree

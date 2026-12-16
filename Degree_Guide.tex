@@ -1,0 +1,244 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=24mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15314B}\definecolor{teal}{HTML}{00716B}
+\definecolor{mist}{HTML}{E8F4F2}\definecolor{slate}{HTML}{476277}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0.35pt}
+\fancyhead[L]{\sffamily\small\color{teal}CONTROL THEORY\quad / \quad POLYNOMIAL LYAPUNOV DEGREE}
+\fancyhead[R]{\sffamily\small\color{slate}16 December 2026}
+\fancyfoot[L]{\sffamily\small\color{slate}Amos Poznanski\quad / \quad Research note with AI assistance}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\linespread{1.01}
+\newcommand{\ttl}[2]{{\sffamily\bfseries\color{teal}\small #1\par}\vspace{3pt}{\sffamily\bfseries\color{ink}\fontsize{20.5}{24}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\sh}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\bx}[1]{\par\vspace{3pt}\begingroup\setlength{\fboxsep}{10pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-20pt\relax}{#1}}\endgroup\par\vspace{2pt}}
+\newcommand{\D}{D_{\min}}\newcommand{\ii}{\mathrm i}\newcommand{\av}{\operatorname{av}}
+\newcommand{\HH}{\mathcal H}\newcommand{\T}{\mathbb T}\newcommand{\R}{\mathbb R}
+\newcommand{\dist}{\operatorname{dist}}\newcommand{\PP}{\Pi_+}
+\newcommand{\eqend}{\hfill$\square$}
+\raggedbottom\setlength{\emergencystretch}{2em}
+\begin{document}\color{ink}
+\newcommand{\ct}{\mathcal C}
+\newcommand{\nn}{\mathbb N}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ds}{\operatorname{dist}_{\T}}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\lean}[1]{\texttt{#1}}
+\ttl{01\quad / \quad THEOREM}{Minimum Lyapunov degree for colliding angular profiles}
+\bx{For the rotating fields below, one scalar $\rho$ captures how collisions and unequal lifts affect the least degree of a strict polynomial Lyapunov certificate. The two bounds hold with the same constants across all placements of the sites, including exact coincidence.}
+\sh{The class}
+Fix $m\ge1$ and $p,M,w>0$. Let $a_i$ be any $m$ angles and $0\le b_i\le1$. Write $\ds$ for shortest arc distance in radians and $P_b(x)=b^2+2(1-b)(1-\cos x)$. Require $p\le A\le M$, with Lipschitz constant at most $M/(1+\pi)$ in arc distance. Its extension is holomorphic on $|\Im z|<w$ and bounded by $M$ on $|\Im z|\le w$. Let $Y$ be holomorphic on a neighborhood of $|z|\le\exp(w)$ with
+\[
+ J(x)=e^{\ii x}Y'(e^{\ii x}),\qquad 1+\Re J(x)=A(x)\prod_i P_{b_i}(x-a_i).
+\]
+Off the origin require $\dot\theta=\omega>0$ and $\dot r=r\omega G(\theta)$ where $G(\theta)=-\Im J(2\theta)-\delta$. This is a pointwise condition. A certificate vanishes at zero and is positive with strictly negative directional derivative everywhere else. Mixed total degrees are allowed. Put $d_{ij}=\ds(a_i,a_j)$ and
+\[
+ M_i(u)=u\prod_j(u+d_{ij}+b_j)^2,\quad \rho=\min_i M_i(b_i),\quad
+ S_0=\begin{cases}\log(1+\rho/\delta)/\rho&\rho>0,\\1/\delta&\rho=0.\end{cases}
+\]
+\sh{The uniform degree law}
+\lean{Soft.collisionLaw} gives $\tau>0$ and $B\ge1$ depending only on $m,p,M,w$. Whenever $\rho\le\tau$ and $0<\delta\le1$, a least certificate degree exists and
+\[
+ \boxed{\quad S_0/B\ \le\ D_{\min}\ \le\ (4B+4)S_0.\quad}
+\]
+This is an order estimate. The constants are existential. The theorem concerns certificates and assumes no global flow regularity. Pages 2--8 outline the construction. Pages 9--10 give the quintic example and the lower bound. The repository README discusses prior results.
+\newpage
+\ttl{02\quad / \quad GEOMETRY}{Two smooth substitutes for the nearest distance}
+Let $r_i>0$, $d_i=r_i+\ds(s,a_i)$, $D=\min_i d_i$ and $L_0=2+\pi^2$. The nearest site can switch many times. A derivative of $D$ at those switches would complicate contour deformation. Define
+\[
+ Q_i(s)=r_i^2+2(1-\cos(s-a_i)),\qquad
+ h_p(s)=\left(\sum_i Q_i(s)^{-p/2}\right)^{-1/p}.
+\]
+In this formula $p$ is the pooling exponent, separate from the profile lower bound on page 1.
+\bx{For $p=2,4$ the two periodic functions are smooth and satisfy
+\[
+ \frac{D}{\sqrt{L_0}\,m^{1/p}}\le h_p\le D,\qquad |h_p'|\le1.
+\]
+The constants are independent of all pairwise separations and all positive radii.}
+\sh{Proof}
+Take principal angular differences. The chord estimates give $Q_i\le d_i^2\le L_0Q_i$. One nearest term bounds the sum from below by $D^{-p}$ and all terms bound it above by $mL_0^{p/2}D^{-p}$. Each $Q_i$ is strictly positive, so the sum and inverse roots are smooth. Differentiating gives
+\[
+ h_p'=h_p^{p+1}\sum_i\frac{\sin(s-a_i)}{Q_i^{1+p/2}} .
+\]
+Use $|\sin(s-a_i)|\le\sqrt{Q_i}$ and $h_p\le\sqrt{Q_i}$ term by term. The result is bounded in absolute value by $h_p^p\sum_iQ_i^{-p/2}=1$. \eqend
+\sh{Which choice is used?}
+The proof uses $h_2$ throughout. The calculation for $h_4$ illustrates how one might change the contour. It improves the guaranteed depth factor by $m^{1/4}$, which can matter for exponential damping. The derivative estimate is unchanged. The supplementary case is included here for comparison. Only the $h_2$ case enters the submitted Lean development.
+\newpage
+\ttl{03\quad / \quad SPEED}{Keeping a uniform lower bound as the correction fades}
+Take $K\ge1$, $n\ge K$, $M_i(h_i^*)=K/n$, $r_i=\max(b_i,h_i^*)$ and $T=\max(K,n\rho)$. Put $S=\prod_i d_i^2$, $Y_*=4^mnDS$. For the ordered construction choose $0<q\le1$ and weights $q^i$ indexed from zero. Define
+\[
+ \beta=\ell e^{-\gamma(T-K)},\qquad
+ U(z)=nA(z)\prod_i P_{b_i}(z-a_i)
+      +K\beta\sum_i q^i\frac{\sin y_i}{r_i^2+2(1-\cos y_i)}
+\]
+where $P_b(x)=b^2+2(1-b)(1-\cos x)$ and $y_i=z-a_i+h_i^*$. This speed includes the factor $n$. We use the upper half-plane and conjugate the orientation of the earlier window manuscript. Here $\ell>0$ and $\gamma\ge0$.
+\sh{Why plugging in the smaller coefficient fails}
+The old full-strength floor is the minimum of a positive base constant and a term proportional to $\ell$. Replacing $\ell$ by $\beta$ in that estimate loses uniformity as $T$ grows. The following argument keeps $\ell$ fixed.
+
+A core is active at $s$ if some $b_i\le h_i^*$ and $\ds(s,a_i)\le h_i^*/2$. There $\rho\le M_i(b_i)\le M_i(h_i^*)=K/n$. Hence $T=K$ and $\beta=\ell$ exactly. Off every core the unperturbed profile alone has a positive floor proportional to $S$. Use the same strip error allowance as at full strength. Both endpoints $0,\ell$ then have the common floor, so affine interpolation gives it for every $\beta\in[0,\ell]$.
+\sh{The precise conclusion}
+Let $J_0=4L_0+(1+2\pi)^2$ and let $a_0>0$ bound $A$ below. With the data constructed on pages 7--8, for $0\le y\le eD$,
+\[
+ D\Re U(s+\ii y)\ge a Y_*,\quad
+ a=\frac{1}{2\cdot4^m}\min\left(\frac{a_0}{2(9J_0)^m},
+                  \frac{\ell q^m}{32\cdot4^m}\right).
+\]
+\lean{Fading}, \lean{FadeMass} and \lean{OrderedFlow} verify this argument. \lean{Sites.orderedData} supplies the frames. The ordering uses a cut away from the sites and allows ties.
+\newpage
+\ttl{04\quad / \quad EXACT MOMENTS}{From a real phase to complex Fourier coefficients}
+Use $0<e\le1$, $eD\le1$, $h=h_2$, $\epsilon=e/\sqrt{mL_0}$ and $c=a\epsilon/2$. Suppose $U$ is periodic and holomorphic on the union of disks $|z-s|<2eD(s)$. Given a periodic unit function $v$ satisfying $v'=\ii Uv$ on the real axis, define
+\[
+ V(z)=v(\Re z)\exp\left(\int_{\Re z}^z \ii U(w)\dd w\right),
+ \qquad \Gamma(s)=s+\ii e h(s).
+\]
+The integral uses a vertical segment. In any one disk take a primitive $P$ of $\ii U$. On its real interval $v\exp(-P)$ has zero derivative, so the displayed expression equals a constant times $\exp P$ there and throughout the disk. This proves holomorphy and the complex ODE without a global logarithm. Periodicity follows by translation. The speed estimate from page 3 gives
+\[
+ |V(\Gamma(s))|\le\exp(-aY_*eh/D)\le\exp(-2cY_*).
+\]
+\sh{The normalization and the tangent both matter}
+For any periodic $F$ holomorphic on those disks, $k=0,1,\ldots$, Lean proves the complex identity
+\[
+ \boxed{\frac1{2\pi}\int_0^{2\pi} F(s)e^{\ii(k+1)s}\dd s
+ =\int_0^{2\pi}\frac{F(\Gamma(s))\Gamma'(s)}{2\pi}\,z_s^{k+1}\dd s,}
+ \qquad z_s=e^{-eh(s)}e^{\ii s}.
+\]
+Indeed $\Gamma'=1+\ii e h'$, $|\Gamma'|\le2$, and the two vertical ends cancel by periodicity. The sign selects the strictly negative coefficients. This supplies both the phase and the modulus required by the inherited Fourier argument.
+\sh{Checking the Fourier orientation}
+For $F(z)=e^{-\ii jz}$ the selected coefficient is exactly $1$ when $j=k+1$ and zero otherwise. The factor $\Gamma'$ is essential because the height varies along the contour. The Lean proof is \lean{Soft.moments}.
+\newpage
+\ttl{05\quad / \quad WINDOW}{A disk estimate with explicit constants}
+\bx{\lean{WindowSize}, \lean{WindowDisk} and \lean{WindowSlope} control one rational function on a disk whose radius follows the local distance scale. The positive terms in its numerator have the same phase on the real axis. This prevents cancellation in the estimate.}
+Assume $0<r_i\le1$ and put $L_i(z)=1+r_i-e^{\ii(z-a_i)}$, $L_i^*(z)=\overline{L_i(\bar z)}$ and $R_i=L_i L_i^*$. Use
+\[
+ W(z)=\frac Kn e^{\ii(m-1)z}
+  \frac{\sum_i r_i\prod_{j\ne i}R_j(z)}{(\prod_i L_i(z))^4},
+ \quad R(z)=\overline{W(\bar z)},\qquad H=\sum_i r_i/d_i^2 .
+\]
+At real $s$, $R_i(s)=r_i^2+2(1+r_i)(1-\cos(s-a_i))$ lies between $d_i^2/L_0$ and $2d_i^2$. Thus
+\[
+ |W(s)|=\frac Kn\frac{\sum_i r_i/R_i(s)}{\prod_i R_i(s)},\qquad
+ \frac{KH}{2^{m+1}nS}\le |W(s)|\le L_0^{m+1}\frac{KH}{nS}.
+\]
+This compares $|W|$ to the Lean weight $KDH/Y_*=KH/(4^mnS)$.
+\sh{Variation on the whole disk}
+Absorb the phase into the numerator. Each summand is now $r_i$ times a product of pairs $L_j(z)$ and $(1+r_j)e^{\ii z}-e^{\ii a_j}$ over $j\ne i$. At real $s$ each pair equals $e^{\ii s}R_j(s)$. On $|z-s|<2eD$ require
+\[
+ 2e(1+\pi)\le1,\qquad \eta=8e\sqrt{L_0},\qquad (1+\eta)^{4m}\le1+1/8.
+\]
+Using $|\exp u-1|\le2|u|$ for $|u|\le1$, each factor changes by at most $\eta$ times its old modulus. For at most $4m$ factors, expansion gives relative error at most $1/8$. This applies to the fourth-power denominator and to each numerator summand. Common phase gives the same estimate for their sum.
+
+Division gives relative error at most $(1/8+1/8)/(1-1/8)=2/7<1/2$. Reflection gives the bound for $R$. Cauchy's estimate on the smaller circle of radius $eD$ for $W-W(s)$ gives $|W'(s)|\le |W(s)|/(2eD)$. The angular derivative costs a factor of two.
+\newpage
+\ttl{06\quad / \quad FOURIER CORRECTION}{Uniform control of the Fourier correction}
+\sh{Two symbols on one contour}
+Assume the phase hypotheses of page 4 and the window hypotheses of page 5. Take $K\ge1$, $T\ge K$, $nM_i(r_i)\ge T$, and a fixed positive lower bound for $D$ for each individual configuration. These last bounds may shrink along the sequence. Let $KDH/Y_*\le C|W|$, $C>0$. Use the two symbols
+\[
+ F_1=V/W,\qquad F_2=V^2 R/W .
+\]
+The disk variation and the geometric mass estimates imply $W\ne0$, $1\le2CY_*^2|W|$ and $|R|\le3|W|$ throughout each disk. Both deformed densities on page 4 are consequently bounded by $C_*Y_*^2 e^{-2cY_*}$ for $C_*=2(2C+3)$. The factor $z_s$ has magnitude at most $e^{-\epsilon D(s)}$. Put
+\[
+ P(T)=\frac{16m}{\epsilon^2} C_* (3/c)^3 e^{-cT}.
+\]
+If $P(T)\le1/8$, \lean{Soft.seriesBound} constructs a unique fixed point for the inherited coefficient operator in its weighted space. Its correction $f$ satisfies
+\[
+ \boxed{\quad|f(\theta)|+D(2\theta)|f'(\theta)|\le4P(T)\quad}
+\]
+at every angle. This step uses exact moments for both symbols. For each fixed geometry take $0<r_*\le D$. Shifts by $\pm\ii e r_*$ give geometric decay of both Fourier tails. Absolute summability and Fourier inversion on the circle give the exact expansions in \lean{FullSpectrum}. Only this inversion step uses the possibly shrinking $r_*$.
+\sh{Funding the derivative estimate}
+Fix upper constants $L,A_1\ge0$ for the window size and relative derivative and for the phase speed as in \lean{Construction}. For any $b>0$, \lean{Soft.reserveLimit} provides one $K_0\ge1$ such that for every $T\ge K\ge K_0$ and $0\le\gamma\le c$,
+\[
+ P(T)\le1/8,\qquad 4P(T)Lm\le1/2,\qquad
+ 4LP(T)(2A_1+1)\le b e^{-\gamma(T-K)} .
+\]
+Indeed make all three inequalities hold at $T=K$ by increasing $K_0$. Multiplying by $e^{-c(T-K)}$ gives the result. Thus a gain at least $bKe^{-\gamma(T-K)}H$ covers the correction. None of these constants needs the smallest separation.
+\newpage
+\ttl{07\quad / \quad ANALYTIC CONSTRUCTION}{Building the phase from the field}
+\sh{A logarithm with a safe branch}
+Write $k=K\beta$ and choose a real pole outside the closed unit disk for each positive radius,
+\[
+ \lambda_i=1+r_i^2/2+r_i\sqrt{1+r_i^2/4}>1.
+\]
+Define a modified generator by
+\[
+ \mathcal Y(z)=nY(z)+\ii k\sum_i q^i
+ \log\big(\lambda_i-e^{\ii(h_i^*-a_i)}z\big).
+\]
+On $|z|\le1$ the arguments have strictly positive real part, so the principal logarithms are holomorphic locally. With $x=2\theta$ write
+\[
+ v(x)=e^{\ii nx}\exp(\ii\Im\mathcal Y(e^{\ii x})),\qquad
+ Q(\theta)=\exp(-\Re\mathcal Y(e^{\ii x})).
+\]
+Then $Z=\exp(-\mathcal Y)$ satisfies $Z(e^{\ii x})v(x)=e^{\ii nx}Q(\theta)$.
+\sh{What the perturbation pays for}
+Set $y_i=x-a_i+h_i^*$, $E_i=r_i^2+2(1-\cos y_i)$ and $T_i=e^{\ii y_i}/(\lambda_i-e^{\ii y_i})$. Direct rationalization gives
+\[
+ \Im T_i=\sin y_i/E_i,\qquad
+ \Re T_i=r_i\sqrt{1+r_i^2/4}/E_i-1/2 .
+\]
+Thus $v'=\ii Uv$ in $x$ and $Q'=2(\mathcal T-n\delta-\mathcal G-nG)Q$ in $\theta$, where
+\[
+ \mathcal T=\tfrac k2\sum_i q^i,\qquad
+ \mathcal G=k\sum_i q^i r_i\sqrt{1+r_i^2/4}/E_i .
+\]
+Since $h_i^*\le r_i$, $E_i\le2d_i^2$. Thus $\mathcal G\ge K(\ell q^m/2)e^{-\gamma(T-K)}H$, as needed on page 6. The cost satisfies $\mathcal T\le Km\ell e^{\gamma K} e^{-\gamma n\rho}$.
+
+For complex arguments the identity $(\lambda_i-e^{\ii y})(\lambda_i-e^{-\ii y})=\lambda_i[r_i^2+2(1-\cos y)]$ and $64L_0 e^2\le1$ keep the kernels regular on the chosen disks. \lean{KernelDisk}, \lean{FieldSpeed} and \lean{FieldFormula} verify the continuation. \lean{LogSeed} and \lean{DiskPhase} supply the real identities.
+\newpage
+\ttl{08\quad / \quad PROOF ASSEMBLY}{How the quantifiers close}
+\sh{1\quad Choose an ordering without separating the sites}
+Take $g_0=1/[4(m+1)]$. Of the $m+1$ proposed cuts $j/(m+1)$, a site can exclude at most one by lying within $g_0$. Cut at a surviving point and sort representatives in the resulting interval. Their span is at most $2\pi-2g_0$. Relabeling lifts together with sites preserves all factors and permutes the masses. \lean{Soft.ordered}, \lean{arrangeU} and \lean{arrangeRho} implement this argument.
+\sh{2\quad Set the constants before choosing the profile}
+\lean{Soft.tune} fixes $q,\ell,e$ using the class bounds and cut clearance. \lean{Soft.uniformSeed} permits a single sufficiently large $K$, using page 6 with $b=\ell q^m/2$. Set $\gamma=c>0$. Enlarge $B$ to cover the lower bound and
+\[
+ K,\quad K/(q^{m+1}g_0)^{2m+1},\quad 1/\gamma,\quad Km\ell e^{\gamma K}.
+\]
+Shrink $\tau$ to at most one. For $n=\lceil 2BS_0\rceil$, the inequality $S_0\ge1/(\delta+\rho)$ gives $n\ge B$. The roots of $M_i(h_i^*)=K/n$ satisfy $h_i^*\le(K/n)^{1/(2m+1)}\le q^{m+1}g_0$. Also $\mathcal T\le B e^{-n\rho/B}<n\delta$. For $\rho>0$ this follows from $\log(1+u)\ge u/(1+u)$ with $u=\rho/\delta$. For $\rho=0$ use $n\delta\ge2B$.
+\sh{3\quad Convert the corrected boundary value to a polynomial}
+With $v,W$ evaluated at $2\theta$, take $j=1+2\Re(\bar v W f)$. The bounds give $j\ge1/2$ and $j'\le2\mathcal G j$. Hence $(Qj)'+2nGQj<0$. Fourier cancellation makes $vj=v+Wf+v^2\overline{Wf}$ an analytic trace. Multiplying by $Z$ gives $e^{2\ii n\theta}Qj$, so reality truncates the spectrum in both directions. The resulting $r^{2n}Qj$ is a strict homogeneous certificate and $2n\le(4B+4)S_0$.
+
+For the converse, the leading homogeneous term of any mixed certificate gives a weak angular inequality. The inherited local growth obstruction forces $n\delta\ge C^{-1}\exp(-Cn\rho)$ for leading degree $2n$, after class constants are adjusted. Inverting gives the lower side. See \lean{UniversalLower}, \lean{cartesian\_lower}, \lean{GlobalLaw} and \lean{PlacedLaw}.
+\newpage
+\ttl{09\quad / \quad CHECKED EXAMPLE}{A two-site quintic field}
+\sh{The differential equations}
+For $a\in\R$ and $0\le b\le1$, write $u=1-b$ and set
+\[
+ N=1+u^4+4u^2\cos^2 a,\qquad
+ L=-4(1+u^2)u\cos a/N,\qquad C=u^2/N .
+\]
+Take $R=x^2+y^2$ and $A_*=-2LxyR-8Cxy(x^2-y^2)-\delta R^2$. The system
+\[
+ \boxed{\quad\dot x=A_*x-R^2y,\qquad \dot y=A_*y+R^2x\quad}
+\]
+has angular speed $r^4$ and radial drift $G=-L\sin(2\theta)-2C\sin(4\theta)-\delta$ per unit angle. The polynomial $Y(z)=Lz+Cz^2$ gives the two factors at $a,-a$ with common lift $b$ and constant prefactor $1/N\in[1/6,1]$. Thus the class parameters can be fixed independently of both $a$ and $b$.
+\sh{What changes at coincidence}
+\bx{The two masses agree. With $s=\ds(a,-a)$ the exact input to the degree law is
+\[
+ \rho=4b^3(2b+s)^2 .
+\]
+At fixed $s>0$ it is of order $b^3$ as $b\to0$. At $a=0$ it is exactly $16b^5$. The formula also covers every intermediate rate of approach.}
+For $\rho\ll\delta$ the scale is asymptotic to $1/\delta$. For $\delta\ll\rho$ it is asymptotic to $\log(\rho/\delta)/\rho$. The transition $\rho\asymp\delta$ therefore occurs at $b\asymp\delta^{1/5}$ for merged sites. With zero lift the degree is of order $1/\delta$ for every $a$.
+\sh{Formal statement}
+\lean{CollisionDegree.quintic\_degree} expresses the field and the scale using Cartesian coordinates. The components come from \lean{QuinticApplication} and the angular matching identity from \lean{Merger}. The limiting descriptions interpret the two-sided inequalities.
+\newpage
+\ttl{10\quad / \quad LOWER BOUND}{Why mixed degrees cannot avoid the cost}
+\sh{Extracting a weak inequality}
+Consider a strict polynomial certificate of degree $D$. Divide its value on each ray by $r^D$, and its directional derivative by the positive factor $\omega r^D$. Passing to large $r$ gives a nonnegative, nonzero top slice $u$ with
+\[
+ u'+DG u\le0 .
+\]
+An integrating factor shows that a zero would force $u$ to stay zero in the forward direction. Periodicity excludes this. Hence $u>0$ and $D$ is even by antipodal symmetry. Write $D=2n$. No strict angular inequality was assumed for this leading term.
+\sh{A disk function forced to approximate the phase}
+Use the undamped weight $Q_0=\exp(-n\Re Y(e^{2\ii\theta}))$, whose logarithmic derivative is $-D(G+\delta)$. Normalize $q=u/Q_0$ by its maximum. Then $0<q\le1$ and $q'\le D\delta q$. Over one period the increase from a minimum to a maximum is at most $2\pi D\delta$.
+The phase
+\[
+ v_0=e^{\ii D\theta}Q_0\exp(nY(e^{2\ii\theta}))
+\]
+is unimodular. Since $e^{\ii D\theta}u$ has only nonnegative Fourier modes, $qv_0$ extends to the disk as a function $A_0$ bounded by one. Its boundary discrepancy from $v_0$ is $1-q\le 2\pi D\delta$.
+\sh{The obstruction}
+At a site realizing the minimum mass, choose $R$ with $n M_i(R)=\max(1,n\rho)$. The local argument in \lean{Model} and \lean{Basis} produces a half-disk where the continued log phase has real part at most $C(1+n\rho)$ and the phase modulus exceeds one by a fixed amount at an interior point. The disk function cannot grow there. Applying a harmonic barrier to their difference in \lean{LocalGrowth} and \lean{Obstruction} forces
+\[
+ n\delta \ge C_1^{-1}e^{-C_1 n\rho}.
+\]
+A fixed positive integer power of the weak slice handles degrees below the uniform threshold for this local argument. Inverting the inequality gives $D\gtrsim S_0$. See \lean{UniversalLower} and \lean{MassLaw} for the constants and scale comparison.
+\end{document}

@@ -191,4 +191,3 @@ public theorem degree_of_alternative (a : ℝ) (ha : 0 < a) (ha1 : a ≤ 1) :
   exact Nat.mul_le_mul_left _ (mn k hj)
 end
 end Cubic
-

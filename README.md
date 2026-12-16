@@ -1,131 +1,104 @@
-# The minimum degree of a polynomial Lyapunov function for a rotating cubic
+# Minimum polynomial Lyapunov degree for colliding angular profiles
 
-**Amos Poznanski** · Lean 4.36.0 · Apache-2.0
+**Amos Poznanski** · AI-assisted research · Lean 4.36.0 · Apache-2.0
 
-[Statement](Challenge.lean) · [Proof](Law.lean) · [Metadata](formalization.yaml)
+[Theorem statements](Challenge.lean) · [Proof entry point](Solution.lean) · [Mathematical guide](Degree_Guide.pdf) · [Provenance](formalization.yaml)
 
-The [Liu–Fitzsimmons cubic](https://arxiv.org/abs/2607.16171) and the [threshold result of Eriksson](https://airr.science/papers/ARR-2026-7W8BK4FK779W5ADJ/versions/v2/) motivate this question. How fast must the total degree of a strict polynomial Lyapunov function grow above that threshold? We prove matching bounds throughout the transition. We make no claim of historical priority.
+A rotating planar field can have several angular features that approach one another as damping decreases. How does their relative position affect the least total degree of a polynomial that certifies strict decrease? We prove two-sided bounds for a class in which these features are encoded by shifted chord factors.
 
-## The system and the precise claim
+## Uniform degree law
 
-Write $\rho=x^2+y^2$ and $g=b(x^2-y^2)-A\rho$. The field is
-
-$$
-F_{A,b}(x,y)=(gx-\rho y,\;gy+\rho x).
-$$
-
-In polar coordinates this reads $\dot r=r^3(-A+b\cos 2\theta)$, $\dot\theta=r^2$. The formal conclusion uses the Cartesian formula above.
-
-Fix any $B\ge1$. For each $1\le b\le B$, define $m,w$ by
+Let $m\ge1$ and $p,M,w>0$ be fixed. Take angles $a_i$, lifts $0\le b_i\le1$ and a generator $Y$ holomorphic on a neighborhood of the closed disk of radius $\exp(w)$. For real $t$ set
 
 $$
-0\le m\le1,\quad b^2(1-m)^3=1,\quad w\ge0,\quad w^2=m^3.
+J(t)=e^{it}Y'(e^{it}),\qquad q(t)=-\operatorname{Im}J(t).
 $$
 
-Lean proves that these parameters exist and are unique. In familiar notation, $m=1-b^{-2/3}$ and $w=m^{3/2}$. Put $A_*=bw$ and $d=(A-A_*)/b$.
-
-For every $0<d\le1$, let $D$ be the least total degree of a real polynomial $V$ with $V(0)=0$, $V(X)>0$ and $DV(X)F_{A,b}(X)<0$ for every nonzero $X$. The theorem proves that the minimum is attained and that there exist $c_B,K_B>0$, chosen before $b,A$, such that
+Assume the identity
 
 $$
-\boxed{c_B(d^2+m^3)\le d^{10}D^8\le K_B(d^2+m^3).}
+U(t)=1+\operatorname{Re}J(t)=A(t)\prod_i [b_i^2+2(1-b_i)(1-\cos(t-a_i))].
 $$
 
-The equivalent scale, obtained by taking eighth roots, is
+Here $p\le A\le M$. Its Lipschitz constant in shortest arc distance is at most $M/(1+\pi)$. It has an extension bounded by $M$ on the closed strip of half-width $w$ and holomorphic inside. The identity forces $U$ to have mean one. The positions can repeat, and individual lifts can be zero.
+
+For $0<d\le1$, let $(F,H)$ satisfy the polar relations $\dot\theta>0$ and $\dot r/(r\dot\theta)=q(2\theta)-d$ at every point away from the origin. In Cartesian coordinates these are
 
 $$
-D\asymp_B d^{-1}+m^{3/8}d^{-5/4}.
+xH-yF>0,\qquad xF+yH=(q(2\theta)-d)(xH-yF).
 $$
 
-The polynomial inequality is the exact Lean statement. The scale formula and the following readings are elementary consequences.
-
-| Parameter regime | Degree scale |
-|---|---|
-| $b=1$ | $d^{-1}$ |
-| Fixed $b>1$, as $d$ decreases to zero | $m^{3/8}d^{-5/4}$ |
-| Joint variation of $b,d$ | The terms balance at $d=m^{3/2}=w$. |
-
-The lower bound includes all mixed-degree polynomials. The theorem concerns the degree required to certify stability. It does not measure solver runtime, determine the exact integer minimum for each parameter, or classify all stable systems.
-
-## The mathematical connection
-
-Let $n\ge1$, $C=2/b$, $z=A/b$ and write a homogeneous candidate as $r^{2n}p(\theta)$. After removing the positive factor $br^{2n+2}$, its derivative is
+A certificate is a real polynomial $V$ that vanishes at zero and satisfies $V>0$ and $F V_x + H V_y<0$ everywhere else. Mixed degrees are allowed. Its top homogeneous part must be nonzero. Put
 
 $$
-Jp=2n(\cos 2\theta-z)p+(C/2)p'.
+\rho=\min_i b_i\prod_j(b_i+\operatorname{dist}(a_i,a_j)+b_j)^2,
+\qquad
+S(\rho,d)=
+\begin{cases}
+\log(1+\rho/d)/\rho & \rho>0,\\
+1/d & \rho=0 .
+\end{cases}
 $$
 
-The key proposition `Cubic.fixedDegree` says that a signed orbit exists exactly when the range of $-J$ contains no nonzero everywhere nonnegative residual. In this fixed-degree test, a weak certificate can have zero derivative in some directions. The proof passes to strict certificates by increasing damping. This distinction matters at the boundary.
+The product includes the factor with $j=i$. Distance is shortest arc distance in radians.
 
-### 1. Signs and separation
-
-For $C,z>0$, a real exponential integrating factor converts the differential inequality into a monotonicity statement. Comparing a function with its translate by a full period forces strict positivity of the form when the nonnegative residual is nonzero. The same calculation rules out an identically zero residual for a nonzero weak certificate.
-
-Finite-dimensional separation of the residual space from a compact normalized section of the nonnegative cone supplies a positive linear functional $M$. Normalize $M(1)=1$ and write $\zeta=e^{2i\theta}$. Testing the real and imaginary parts of each Fourier mode gives
+**CollisionDegree.minimum_degree** gives constants $\tau>0$ and $B\ge1$ depending only on $m,p,M,w$. Whenever $\rho\le\tau$, the least certificate degree $D$ exists and satisfies
 
 $$
-M_{j+1}+M_{j-1}=(2z-iCj/n)M_j,\qquad
-M_j=M(\zeta^j),\quad |j|\le n.
+S(\rho,d)/B\le D\le(4B+4)S(\rho,d).
 $$
 
-The real part of $M_1$ is $z$. Its imaginary part remains free. The reverse translation uses the full space of homogeneous forms, including the negative frequencies.
+For a fixed sufficiently small positive mass the growth is logarithmic in inverse damping. A zero lift forces inverse-damping growth. All intermediate rates of approach are covered by the same comparison. The conclusion concerns certificates. It assumes no flow regularity or equilibrium condition at the origin and gives no numerical cutoff or exact formula for the integer minimum.
 
-### 2. Why testing polynomial squares suffices
+## Two-site quintic
 
-The converse needs strict positivity on every nonzero nonnegative trigonometric polynomial of bandwidth $n+1$. The proof in `Factor.lean` subtracts a minimum at $\theta_0$ and divides by $\zeta-\zeta_0$. The derivative vanishes there, so the quotient has another zero. Conjugation gives the second factor. Thus
-
-$$
-f=\min f+|\zeta-\zeta_0|^2q
-$$
-
-with $q$ nonnegative and its bandwidth reduced by one. Continuity covers every point at which the divisor vanishes. Iteration tests the functional only on squares of analytic polynomials within the available degree. No external factorization assumption enters the theorem.
-
-### 3. From moments to the signed orbit
-
-Set $\langle p,q\rangle=M(p\bar q)$. Starting with $P_0=S_0=1$, $h_0=1$, at a positive pivot set
+**CollisionDegree.quintic_degree** proves the same bounds, with absolute constants, for the explicit homogeneous polynomial field below. For a common lift $b\in[0,1]$ set
 
 $$
-r_{j+1}=-\langle\zeta P_j,S_j\rangle/h_j,\quad
-P_{j+1}=\zeta P_j+r_{j+1}S_j,\quad
-S_{j+1}=S_j+\bar r_{j+1}\zeta P_j .
+u=1-b,\quad N=1+u^4+4u^2\cos^2 a,\quad
+L=-4(1+u^2)u\cos(a)/N,\quad C=u^2/N.
 $$
 
-Lean proves the orthogonality relations and $h_{j+1}=h_j(1-|r_{j+1}|^2)$. This calculation remains valid if the new pivot fails to be positive. The proof needs no division by a failed pivot.
-
-A shorter argument replaces the previous draft's coefficient calculation. Substitute $\zeta P_{j-1}=P_j-r_j S_{j-1}$ directly into $S_j$. Then
+Put $R=x^2+y^2$ and $T=-2LxyR-8Cxy(x^2-y^2)-dR^2$. The system is
 
 $$
-S_j=(1-|r_j|^2)S_{j-1}+\bar r_jP_j .
+\dot x=Tx-R^2y,\qquad \dot y=Ty+R^2x.
 $$
 
-Orthogonality evaluates the backward shift using just this identity. The two moment tests yield the signed recurrence
+The generator $Y(z)=Lz+Cz^2$ supplies sites at $a$ and $-a$. If their angular separation is $s$, then $\rho=4b^3(2b+s)^2$. This gives order $b^3$ for fixed positive separation and exactly $16b^5$ at coincidence. The theorem includes all $0<d\le1$ for sufficiently small $\rho$, including zero. The statement quantifies over the Cartesian field directly.
 
-$$
-r_0=1,\quad r_1=-z+it,\qquad
-r_{j+1}=r_{j-1}-i\frac{Cj}{n}\frac{r_j}{1-|r_j|^2}
-\qquad (1\le j\le n).
-$$
+## Proof map
 
-The phase $t$ is existential. The orbit must stay strictly inside the unit disk for $1\le j\le n+1$. The proof builds the moments for every seed and proves the equivalence in both directions.
+1. [AuditSpec](AuditSpec.lean) proves equivalence between the ordinary coefficient formulation and the real binary forms used inside the proof. It also checks the Cartesian field identities. [FieldLaw](FieldLaw.lean) passes between Cartesian and angular inequalities.
+2. [UniversalLower](UniversalLower.lean) and [MassLaw](MassLaw.lean) control a weak leading form extracted from any mixed certificate. A bounded disk function must approximate a continued phase. Local growth forces an exponential obstruction, which yields the degree lower bound.
+3. [SiteGeometry](SiteGeometry.lean), [OrderedFlow](OrderedFlow.lean) and [FieldSeed](FieldSeed.lean) build the perturbation. [SoftPath](SoftPath.lean) supplies exact complex moments. [WindowDisk](WindowDisk.lean) and [FullSpectrum](FullSpectrum.lean) control a rational window and both Fourier tails.
+4. [GlobalLaw](GlobalLaw.lean) turns cancellation into a homogeneous certificate. [PlacedLaw](PlacedLaw.lean) chooses constants in the required order. [CollisionLaw](CollisionLaw.lean) chooses a cut and sorts the positions, preserving the masses and allowing ties. No contour or certificate is supplied by the caller.
+5. [Merger](Merger.lean) and [QuinticApplication](QuinticApplication.lean) check the example. The two public theorems use exactly the definitions printed in the Challenge.
 
-### 4. From the orbit to the actual minimum
+## What was already known
 
-The previous quantitative comparison supplies the scale on either side of the orbit test. The highest nonzero homogeneous part of any strict polynomial gives a weak form. Raising it to the fortieth power puts small degrees within the range of the recurrence estimates. For the upper bound, applying the obstruction at half the excess damping and then increasing the damping gives a strict certificate. This argument requires no monotonicity assumption in degree.
+[Ahmadi and Parrilo, Theorem 4.3](https://arxiv.org/abs/1308.6833) establish qualitative degree unboundedness. [Liu and Fitzsimmons](https://arxiv.org/abs/2607.16171) study a stable homogeneous cubic with no polynomial Lyapunov function. [Eriksson's cubic working paper, version 2](https://airr.science/papers/ARR-2026-7W8BK4FK779W5ADJ/versions/v2/) gives a threshold, sufficient degree and divergence in Theorem 1 and Propositions 5 and 7.
 
-The new Cartesian proof checks the derivative of each homogeneous part along the actual field and sums the resulting expressions. Finally `Law.lean` proves both translations between the auxiliary angular-derivative representation and finite sums of ordinary monomials $cx^iy^j$. A certificate only supplies the polynomial. Its directional derivative is computed using Lean's `deriv`, with differentiability proved.
+The closest comparison is [Eriksson's interpolation working paper](https://airr.science/papers/ARR-2026-2XFZW9FFEA8SXTXF/versions/v1/), equation (3) and Theorems 3.1 and 7.1. In its notation the moment threshold is zero here. With Fourier coefficients defined using the negative sign in the integral, $U_0=1$ and $q_k=iU_k$ for $k>0$. Taking $m_k=U_k$ and trial threshold zero gives a positive semidefinite first Toeplitz matrix because $U\ge0$, and the second matrix is zero. Its diagonal forbids a negative threshold. Thus the existence criterion already applies. The constructive sufficient degree there is of order at most $d^{-2}$ for a fixed smooth profile. Our target is a matching order estimate for the least degree, uniform as the profile changes in the stated class.
 
+[Zhao, Zhao and Gan](https://arxiv.org/abs/2612.03890) study matching worst-case rates on bounded regions under exponential stability. [Gilboa and Peled, Theorem 1.2](https://arxiv.org/abs/1507.01505) use local mass to control equal-weight quadrature. We make no priority claim for the use of local mass, contour deformation, or matching degree bounds in general.
 
-## Verification and scope
+This development reuses binary-form and angular machinery from the [previous rotating cubic formalization](https://github.com/atp89/lyapunov-degree/tree/ec9557938c1eb7f28ab8961e9fed157ebddf910f). For a single forcing harmonic $c\cos t$, the present factorization requires $1+c\sin t\ge0$. The earlier cubic result treats $c\ge1$ relative to its own damping threshold. They agree at $c=1$. The supercritical regime remains a distinct result.
 
-The entry selects `Cubic.minimum_polynomial_degree` in `Law.lean`. The statement file has one intentional proof placeholder for Comparator. All 25 proof modules are complete. The correspondence with polar coordinates in this text and the interpretation of eighth roots are explanatory. The checked conclusion is the displayed polynomial inequality for the Cartesian field. Parameter existence and uniqueness are proved in `Physical.lean`.
+## Checking the formalization
 
-With Elan and Git installed, run the following at the project root.
+Use the pinned toolchain and dependency manifest. From the repository root run
 
-```sh
+~~~sh
 lake exe cache get
-lake build
-lake comparator --config comparator.json
-```
+lake build Challenge Solution
+lake env lean Solution.lean
+~~~
 
-Local Lean compilation, axiom checks and kernel replay were performed for the proof. The main theorem uses only `propext`, `Classical.choice` and `Quot.sound`. No independent specialist review is claimed.
+The Challenge imports Mathlib only. Its two deliberate proof holes serve as comparison targets. The Solution has a separate import graph and proves both declarations. The root Comparator configuration requests both names. Running the local build does not run Palomar's full verification workflow.
 
-OpenAI assistance was substantial in development, formalization, verification and writing. Amos Poznanski directed the research. Earlier numerical exploration motivated the investigation. The proof does not depend on fitted exponents or simulation data.
+## Authorship and limitations
+
+Amos Poznanski directed the research. OpenAI assistants developed the mathematical arguments, implemented experiments, wrote the formal proofs and prepared the exposition. Nested Evo-QFON and beam-search components suggested an alternative smoothing construction. The submitted proof uses the preselected second-power formula. Neither a learned model nor an experimental dataset enters the proof.
+
+The project has undergone local compilation, kernel replay and an AI-assisted statement and literature audit. Independent replication, specialist review and priority assessment remain open. The guide is a mathematical outline. The formal source gives the complete scope and proof.

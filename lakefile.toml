@@ -1,6 +1,6 @@
-name = "cubicquantitative"
-version = "0.2.0"
-defaultTargets = ["Solution", "Window", "Ramp", "Scale", "Powers", "Minimum", "Pivot", "Forms", "Sign", "Separation", "Waves", "Bands", "Trace", "Moment", "Dual", "Factor", "Orth", "Step", "Parts", "StringLaw", "Pivots", "Bridge", "Cartesian", "Physical", "Law", "Challenge"]
+name = "degreebridge"
+version = "0.3.0"
+defaultTargets = ["Challenge", "Solution"]
 
 [[require]]
 name = "mathlib"
@@ -8,13 +8,151 @@ scope = "leanprover-community"
 rev = "v4.36.0"
 
 [[lean_lib]]
-name = "Solution"
+name = "Header"
 
 [[lean_lib]]
-name = "Window"
+name = "Shift"
+
+[[lean_lib]]
+name = "Mass"
+
+[[lean_lib]]
+name = "Radii"
+
+[[lean_lib]]
+name = "GeomTail"
+
+[[lean_lib]]
+name = "Exponent"
+
+[[lean_lib]]
+name = "Balance"
+
+[[lean_lib]]
+name = "Density"
+
+[[lean_lib]]
+name = "CircleMass"
+
+[[lean_lib]]
+name = "Majorant"
+
+[[lean_lib]]
+name = "Projection"
+
+[[lean_lib]]
+name = "ComplexSplit"
+
+[[lean_lib]]
+name = "Chord"
+
+[[lean_lib]]
+name = "Stable"
+
+[[lean_lib]]
+name = "Kernel"
+
+[[lean_lib]]
+name = "Fourier"
+
+[[lean_lib]]
+name = "Vertical"
+
+[[lean_lib]]
+name = "Deform"
+
+[[lean_lib]]
+name = "MainBound"
+
+[[lean_lib]]
+name = "Uniform"
+
+[[lean_lib]]
+name = "Scales"
+
+[[lean_lib]]
+name = "Compare"
+
+[[lean_lib]]
+name = "TailBound"
+
+[[lean_lib]]
+name = "Positive"
+
+[[lean_lib]]
+name = "Motion"
+
+[[lean_lib]]
+name = "ComplexFloor"
+
+[[lean_lib]]
+name = "Strip"
+
+[[lean_lib]]
+name = "Seam"
+
+[[lean_lib]]
+name = "Moment"
+
+[[lean_lib]]
+name = "EscapeDisk"
+
+[[lean_lib]]
+name = "Grid"
+
+[[lean_lib]]
+name = "Link"
+
+[[lean_lib]]
+name = "Intrinsic"
+
+[[lean_lib]]
+name = "Costs"
+
+[[lean_lib]]
+name = "SpeedProfile"
+
+[[lean_lib]]
+name = "Rays"
+
+[[lean_lib]]
+name = "Propagation"
+
+[[lean_lib]]
+name = "Envelope"
+
+[[lean_lib]]
+name = "LiftDisk"
+
+[[lean_lib]]
+name = "MassComparison"
+
+[[lean_lib]]
+name = "Inversion"
+
+[[lean_lib]]
+name = "Degree"
+
+[[lean_lib]]
+name = "Obstruction"
+
+[[lean_lib]]
+name = "LocalGrowth"
+
+[[lean_lib]]
+name = "DiskReal"
+
+[[lean_lib]]
+name = "Correct"
+
+[[lean_lib]]
+name = "ChainCore"
 
 [[lean_lib]]
 name = "Ramp"
+
+[[lean_lib]]
+name = "Window"
 
 [[lean_lib]]
 name = "Scale"
@@ -47,7 +185,7 @@ name = "Bands"
 name = "Trace"
 
 [[lean_lib]]
-name = "Moment"
+name = "CubicMoment"
 
 [[lean_lib]]
 name = "Dual"
@@ -83,4 +221,274 @@ name = "Physical"
 name = "Law"
 
 [[lean_lib]]
+name = "Traces"
+
+[[lean_lib]]
+name = "Modes"
+
+[[lean_lib]]
+name = "Synthesis"
+
+[[lean_lib]]
+name = "Cancellation"
+
+[[lean_lib]]
+name = "Construction"
+
+[[lean_lib]]
+name = "Assembly"
+
+[[lean_lib]]
+name = "TailOperator"
+
+[[lean_lib]]
+name = "CircleLaw"
+
+[[lean_lib]]
+name = "Probes"
+
+[[lean_lib]]
+name = "GlobalScale"
+
+[[lean_lib]]
+name = "ComplexProduct"
+
+[[lean_lib]]
+name = "StripPhase"
+
+[[lean_lib]]
+name = "Model"
+
+[[lean_lib]]
+name = "Basis"
+
+[[lean_lib]]
+name = "UniversalLower"
+
+[[lean_lib]]
+name = "Generator"
+
+[[lean_lib]]
+name = "Angular"
+
+[[lean_lib]]
+name = "TailSpace"
+
+[[lean_lib]]
+name = "ModesLaw"
+
+[[lean_lib]]
+name = "Hankel"
+
+[[lean_lib]]
+name = "TailDeriv"
+
+[[lean_lib]]
+name = "TailMap"
+
+[[lean_lib]]
+name = "TailCancel"
+
+[[lean_lib]]
+name = "Funds"
+
+[[lean_lib]]
+name = "Upper"
+
+[[lean_lib]]
+name = "Contour"
+
+[[lean_lib]]
+name = "Composition"
+
+[[lean_lib]]
+name = "RealMatch"
+
+[[lean_lib]]
+name = "MassLaw"
+
+[[lean_lib]]
+name = "Merger"
+
+[[lean_lib]]
+name = "FieldLaw"
+
+[[lean_lib]]
+name = "CriticalLaw"
+
+[[lean_lib]]
+name = "Lifted"
+
+[[lean_lib]]
+name = "Cover"
+
+[[lean_lib]]
+name = "Quintic"
+
+[[lean_lib]]
+name = "TargetDegree"
+
+[[lean_lib]]
+name = "WindowEnvelope"
+
+[[lean_lib]]
+name = "Sharp"
+
+[[lean_lib]]
+name = "ScalarProjection"
+
+[[lean_lib]]
+name = "Gradient"
+
+[[lean_lib]]
+name = "RationalWindow"
+
+[[lean_lib]]
+name = "GlobalLaw"
+
+[[lean_lib]]
+name = "Conditional"
+
+[[lean_lib]]
+name = "MomentWave"
+
+[[lean_lib]]
+name = "Flow"
+
+[[lean_lib]]
+name = "Charge"
+
+[[lean_lib]]
+name = "Reach"
+
+[[lean_lib]]
+name = "BudgetFlow"
+
+[[lean_lib]]
+name = "BridgeFlow"
+
+[[lean_lib]]
+name = "SoftRadius"
+
+[[lean_lib]]
+name = "SoftSlope"
+
+[[lean_lib]]
+name = "SoftPath"
+
+[[lean_lib]]
+name = "PhaseFlow"
+
+[[lean_lib]]
+name = "SoftSymbols"
+
+[[lean_lib]]
+name = "SoftPacket"
+
+[[lean_lib]]
+name = "SplitBridge"
+
+[[lean_lib]]
+name = "SoftLaw"
+
+[[lean_lib]]
+name = "ContinuePhase"
+
+[[lean_lib]]
+name = "Fading"
+
+[[lean_lib]]
+name = "FadeMass"
+
+[[lean_lib]]
+name = "OrderedFlow"
+
+[[lean_lib]]
+name = "BudgetLimit"
+
+[[lean_lib]]
+name = "CollisionAssembly"
+
+[[lean_lib]]
+name = "StripSum"
+
+[[lean_lib]]
+name = "CircleModes"
+
+[[lean_lib]]
+name = "FullSpectrum"
+
+[[lean_lib]]
+name = "RelativeMotion"
+
+[[lean_lib]]
+name = "AlignedPoly"
+
+[[lean_lib]]
+name = "FactorDisk"
+
+[[lean_lib]]
+name = "WindowSize"
+
+[[lean_lib]]
+name = "WindowDisk"
+
+[[lean_lib]]
+name = "WindowSlope"
+
+[[lean_lib]]
+name = "SpeedCeiling"
+
+[[lean_lib]]
+name = "DiskPhase"
+
+[[lean_lib]]
+name = "SeedLaw"
+
+[[lean_lib]]
+name = "PoleLaw"
+
+[[lean_lib]]
+name = "LogSeed"
+
+[[lean_lib]]
+name = "Payment"
+
+[[lean_lib]]
+name = "KernelDisk"
+
+[[lean_lib]]
+name = "FieldSpeed"
+
+[[lean_lib]]
+name = "SiteGeometry"
+
+[[lean_lib]]
+name = "StripChoice"
+
+[[lean_lib]]
+name = "FieldFormula"
+
+[[lean_lib]]
+name = "FieldSeed"
+
+[[lean_lib]]
+name = "PlacedLaw"
+
+[[lean_lib]]
+name = "SeamExistence"
+
+[[lean_lib]]
+name = "CollisionLaw"
+
+[[lean_lib]]
+name = "QuinticApplication"
+
+[[lean_lib]]
+name = "AuditSpec"
+
+[[lean_lib]]
 name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

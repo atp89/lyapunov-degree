@@ -75,4 +75,3 @@ public theorem minimum_transfer (a : ℝ) (ha : 0 < a) (ha1 : a ≤ 1) :
         show 0 ≤ h*d^2 by positivity,mass]
 end
 end Cubic
-

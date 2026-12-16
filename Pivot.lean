@@ -113,4 +113,3 @@ public theorem pivot_iff (N : ℕ) (c : ℕ → ℝ) (z : ℝ)
     exact ⟨s,s0,by rw [s1],sm,recF⟩
 end
 end Cubic
-

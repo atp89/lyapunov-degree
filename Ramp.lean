@@ -1,5 +1,5 @@
 module
-public import Solution
+public import ChainCore
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
@@ -164,4 +164,3 @@ public theorem ramp_bound (N B : ℕ) (c : ℕ → ℝ) (z m a e D : ℝ)
 
 end
 end Cubic
-

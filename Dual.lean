@@ -1,5 +1,5 @@
 module
-public import Moment
+public import CubicMoment
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.FieldSimp

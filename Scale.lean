@@ -180,4 +180,3 @@ public theorem balance_exists (N : ℕ) (m : ℝ) (big : 40 ≤ N) (hm : 0 ≤ m
 
 end
 end Cubic
-

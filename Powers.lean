@@ -166,4 +166,3 @@ public theorem power_law (a : ℝ) (ha : 0 < a) (ha1 : a ≤ 1) :
 
 end
 end Cubic
-

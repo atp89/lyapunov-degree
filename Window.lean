@@ -1,5 +1,5 @@
 module
-public import Solution
+public import ChainCore
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
@@ -148,4 +148,3 @@ public theorem window_bound (N p L : ℕ) (c : ℕ → ℝ) (z m k H : ℝ)
 
 end
 end Cubic
-

@@ -152,4 +152,3 @@ public theorem sign_equiv {k : ℕ} {C z : ℝ} (hk : 0 < k) (hc : 0 < C) (hz : 
     fun x y c => ⟨(h x y c).1.le,(h x y c).2⟩⟩
 end
 end Cubic
-
